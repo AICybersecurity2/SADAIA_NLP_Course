@@ -105,3 +105,30 @@ Oversampling `Gulf` dialect examples in the training set only (10,051 total trai
 3. Run the setup cell to install required dependencies:
    ```bash
    pip install -q "transformers==4.57.3" datasets accelerate sentence-transformers faiss-cpu
+
+
+
+## Limitations & Future Improvements
+
+### Limitations
+* **PII Masking Coverage:** Regex patterns mask common emails, Saudi mobile numbers (`+9665`/`05`), and 10-digit IDs starting with `1` or `2`, but do not guarantee complete coverage of names, addresses, or non-standard formats.
+* **Model Language Fit:** `UBC-NLP/MARBERT` is primarily optimized for Arabic and Arabic dialects; since nearly half of the training set is English (`3,903` rows), a truly multilingual backbone (such as `XLM-RoBERTa` or `mDeBERTa`) could further boost English performance.
+* **Classification Errors:** Some overlapping topics (e.g., `transport`, `billing`, `outage`, `account_access`) were occasionally misclassified as `appointments` or `billing`.
+* **QA Scope:** The QA module uses a pretrained model (`deepset/xlm-roberta-base-squad2`) as a demonstration and is not fine-tuned on the Bayan dataset.
+
+### Future Improvements
+* Expand PII anonymization by combining regex rules with NER-based redaction.
+* Benchmark multilingual Transformers (e.g., `xlm-roberta-base`, `bert-base-multilingual-cased`) and ensemble Arabic/English models.
+* Perform hyperparameter tuning, class-weighting, and confusion-matrix analysis on validation data to reduce topic overlap errors.
+* Fine-tune the QA model on domain-specific Arabic/English government service FAQs.
+* Deploy the `analyze()` pipeline as a REST API (e.g., FastAPI) with a lightweight demo UI.[cite: 1]
+
+## Team Members & Repository Link
+
+### Team Members
+* **[Majed Albarrak]** 
+* **[Majed Almutiri]** 
+
+
+### Repository Link
+* **GitHub Repository:** [SDAIA Academy — BAYAN Project]([https://github.com/SDAIAAcademy]))
